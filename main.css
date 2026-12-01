@@ -554,9 +554,12 @@ p, a, li, button, option, span {
 }
 
 .cell {
+  width: 40px;
+  height: 40px;
   background-color: transparent;
   border: 1px solid rgba(15, 56, 15, 0.35);
-  transition: none; /* никакого сглаживания — рисование мгновенное */
+  box-sizing: border-box; /* обязательно: border не увеличит размер */
+  transition: none;
   cursor: crosshair;
 }
 

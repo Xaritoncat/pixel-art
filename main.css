@@ -568,3 +568,59 @@ p, a, li, button, option, span {
 }
 
 .new-div.show { display: block; }
+
+
+@media (max-width: 900px) {
+    body {
+        align-items: flex-start;
+        padding-top: 10px;
+    }
+
+    .editor {
+        flex-direction: column;
+        padding: 10px;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .palit {
+        width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .palit__header p {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .palit__body {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .palit_color {
+        width: 40px;
+        height: 40px;
+    }
+
+    select, input[type="text"], button {
+        padding: 15px;
+        font-size: 16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .new-div {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .field {
+        width: 100%;
+        min-height: 400px;
+        padding: 10px;
+        box-sizing: border-box;
+        overflow: auto;
+    }
+}

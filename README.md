@@ -19,4 +19,4 @@
 2. Откройте файл `index.html` в любом современном браузере (или используйте расширение Live Server в VS Code).
 
 ## Демо (Живой сайт):
-[Открыть редактор в браузере](https://xaritoncat.github.io/pixel-art-editor/)
+[Открыть редактор в браузере](https://xaritoncat.github.io/pixel-art/)

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <title>Pixel — редактор</title>
+</head>
+<body>
+    <div class="editor">
+        <div class="palit">
+            <div class="palit__header">
+                <p>Палитра цветов</p>
+            </div>
+            <a class="return-back" href="index.html">Вернуться на главную</a>
+            <div class="palit__body">
+                <div class="palit_color red"></div>
+                <div class="palit_color blue"></div>
+                <div class="palit_color yellow"></div>
+                <div class="palit_color orange"></div>
+                <div class="palit_color green"></div>
+                <div class="palit_color violet"></div>
+
+                <select class="palit__select">
+                    <option value="" disabled selected>Инструменты</option>
+                    <option value="pen">Карандаш</option>
+                    <option value="rubber">Ластик</option>
+                    <option value="deleteAll">Очистить</option>
+                    <option value="deleteneed">Удалить по цвету</option>
+                    <option value="solid_line">Сплошная линия</option>
+                    <option value="dell_solid_line">Удалить сплошной линией</option>
+                    <option value="fill_all_color">Залить одним цветом</option>
+                </select>
+                <select class="history">
+                    <option value="" disabled selected>История</option>
+                </select>
+                <div class="new-div">
+                    <button class="new-button">Отмена</button>
+                    <input type="text" class="new" placeholder="New name:">
+                </div>
+                <input type="text" class="palit_input" placeholder="Введите HEX цвет">
+            </div>
+
+            <div class="btns">
+                <button class="btn-save">Сохранить рисунок</button>
+                <button class="btn-clear">Очистить историю</button>
+            </div>
+        </div>
+        <div class="field"></div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

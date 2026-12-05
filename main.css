@@ -1,0 +1,570 @@
+:root {
+  /* Палитра как у Game Boy + неоновый акцент */
+  --ink: #0f380f;        /* тёмный зелёный — почти чёрный */
+  --ink-2: #306230;      /* средний зелёный */
+  --leaf: #8bac0f;       /* светло-зелёный */
+  --paper: #9bbc0f;      /* бледно-зелёный — фон экрана */
+  --magenta: #ff2a6d;    /* акцент-неон */
+  --cyan: #05d9e8;       /* второй акцент */
+  --yellow: #ffd514;     /* третий акцент */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: "Press Start 2P", monospace;
+  color: var(--leaf);
+  /* фон: тёмная комната с ретро-сеткой */
+  background-color: #0d0f0c;
+  background-image:
+    linear-gradient(rgba(139, 172, 15, 0.05) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(139, 172, 15, 0.05) 2px, transparent 2px);
+  background-size: 40px 40px;
+}
+
+/* Сканлайны как на старом мониторе — поверх всего */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+}
+
+/* Убираем сглаживание текста — для пиксельного вида */
+p, a, li, button, option, span {
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  text-rendering: geometricPrecision;
+}
+
+.hide { display: none; }
+.show { display: block; }
+
+/* ============ ШАПКА ============ */
+.head-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px;
+  border-bottom: 4px solid var(--leaf);
+  background: #10130d;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Пиксельная рамка через тени: угловые «ступеньки» */
+.head-card__link {
+  color: var(--leaf);
+  text-decoration: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: color 0.15s steps(2);
+}
+
+.head-card__link:hover {
+  color: var(--cyan);
+  /* эффект «выделения» как в старых играх */
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.head-card__btn {
+  margin-left: auto;
+  margin-top: 0;
+  padding: 14px 24px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 4px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.head-card__btn:hover {
+  background: var(--magenta);
+  color: #fff;
+}
+
+/* Нажатие кнопки — «утапливается», как в аркадном автомате */
+.head-card__btn:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.6);
+}
+
+/* ============ ГЕРОЙ-БЛОК ============ */
+.main {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 6% auto 0;
+  padding: 0 24px;
+}
+
+.main__img {
+  width: 220px;
+  border-radius: 0;
+  /* Пиксельная окантовка через тени, без blur */
+  box-shadow:
+    0 0 0 4px var(--leaf),
+    0 0 0 8px var(--ink),
+    12px 12px 0 rgba(0, 0, 0, 0.6);
+  image-rendering: pixelated;
+  cursor: pointer;
+  transition: transform 0.15s steps(2);
+}
+
+.main__img:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 0 4px var(--cyan),
+    0 0 0 8px var(--ink),
+    12px 12px 0 rgba(0, 0, 0, 0.6);
+}
+
+.main__txt {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.main__p1 {
+  display: inline-block;
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #fff;
+  /* Жёсткая неоновая тень вместо градиента — градиентов в 8-бит не было */
+  text-shadow:
+    3px 3px 0 var(--magenta),
+    6px 6px 0 rgba(0, 0, 0, 0.7);
+}
+
+.main__p2 {
+  display: inline-block;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--cyan);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+}
+
+/* ============ ПРЕИМУЩЕСТВА ============ */
+.desc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 80px;
+}
+
+.desc__item--large,
+.desc__item--small {
+  display: flex;
+  padding: 16px 28px;
+  margin-top: 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--leaf);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background 0.15s steps(2);
+}
+
+.desc__item--large { font-size: 16px; font-weight: 700; }
+
+.desc__item--large:hover,
+.desc__item--small:hover {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.desc__item--large:active,
+.desc__item--small:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.6);
+}
+
+.desc__wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.desc__btn {
+  width: auto;
+  height: auto;
+  margin-left: 0;
+  padding: 18px 32px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+  color: #fff;
+  background: var(--magenta);
+  border: 4px solid #fff;
+  border-radius: 0;
+  box-shadow: 0 0 0 4px var(--magenta), 8px 8px 0 rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background 0.15s steps(2);
+}
+
+.desc__btn:hover {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.desc__btn:active {
+  transform: translate(8px, 8px);
+  box-shadow: 0 0 0 4px var(--magenta), 0 0 0 rgba(0, 0, 0, 0.6);
+}
+
+/* ============ ОПИСАНИЕ ============ */
+.Description {
+  display: flex;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 100px auto 0;
+  padding: 0 24px;
+  align-items: flex-start;
+}
+
+.description_txt,
+.description_list {
+  display: inline-block;
+  background: none;
+  -webkit-text-fill-color: var(--leaf);
+  color: var(--leaf);
+  line-height: 2;
+  letter-spacing: 0;
+}
+
+.description_txt {
+  font-size: 15px;
+  margin: 40px 0 100px 40px;
+}
+
+.description_list {
+  font-size: 13px;
+  margin: 40px 40px 0 0;
+}
+
+.description_list li {
+  margin-bottom: 16px;
+}
+
+.description_list li::marker {
+  color: var(--yellow);
+}
+
+/* ============ ФУТЕР ============ */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 80px auto 0;
+  padding: 40px 24px 60px;
+  border-top: 4px solid var(--leaf);
+}
+
+.footer__href,
+.footer__p {
+  background: none;
+  -webkit-text-fill-color: var(--cyan);
+  color: var(--cyan);
+  width: fit-content;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer__span {
+  background: none;
+  -webkit-text-fill-color: var(--yellow);
+  color: var(--yellow);
+  font-size: 12px;
+}
+
+/* Ссылки как в меню старой игры: навёл — инвертировались */
+.footer__href:hover,
+.footer__p:hover {
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+  background: var(--cyan);
+  padding: 2px 6px;
+}
+
+/* ============ РЕДАКТОР ============ */
+.editor { padding-bottom: 60px; }
+
+/* Панель как «консоль» с кнопками-платформами */
+.palit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 28px 16px;
+  background: #10130d;
+  border-bottom: 6px solid var(--leaf);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.6);
+}
+
+.palit__header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--yellow);
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.return-back {
+  margin-right: 0;
+  margin-left: 10px;
+  padding: 12px 18px;
+  width: 350px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  color: var(--ink);
+  background: var(--leaf);
+  border: 4px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.return-back:hover { background: var(--cyan); }
+
+.return-back:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.6);
+}
+
+.palit__body {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 14px;
+  width: 100%;
+  min-height: 90px;
+}
+
+/* Кружки превращаются в «пиксели» — квадраты с рамкой */
+.palit_color {
+  margin: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  border: 3px solid #fff;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.palit_color:hover {
+  transform: scale(1.25);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6), 0 0 0 3px var(--yellow);
+}
+
+.palit_color:active { transform: scale(1); }
+
+.palit_color.red    { background: #ff2a6d; }
+.palit_color.blue   { background: #2b6bff; }
+.palit_color.yellow { background: #ffd514; }
+.palit_color.orange { background: #ff7f11; }
+.palit_color.green  { background: #3bd23b; }
+.palit_color.violet { background: #9d2aff; }
+
+.palit__select,
+.history {
+  margin-top: 0;
+  padding: 0 12px;
+  width: auto;
+  height: 44px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  text-align: center;
+  color: var(--leaf);
+  background: var(--ink);
+  border: 4px solid var(--leaf);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.palit__select option,
+.history option {
+  color: var(--leaf);
+  background: var(--ink);
+}
+
+.palit_input {
+  margin-top: 0;
+  width: 220px;
+  height: 46px;
+  padding: 0 14px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: var(--yellow);
+  background: var(--ink);
+  border: 4px solid var(--leaf);
+  border-radius: 0;
+  outline: none;
+}
+
+.palit_input::placeholder {
+  color: rgba(139, 172, 15, 0.5);
+}
+
+.palit_input:focus {
+  border-color: var(--cyan);
+}
+
+.new-div {
+  display: none;
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 20;
+}
+
+.new-button {
+  display: block;
+  width: 150px;
+  height: auto;
+  padding: 12px 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  color: var(--ink);
+  background: var(--cyan);
+  border: 4px solid #fff;
+  border-radius: 0;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+  transition: transform 0.1s steps(2);
+}
+
+.new-button:hover { background: var(--yellow); border-color: var(--ink); }
+
+.new-button:active { transform: translate(4px, 4px); box-shadow: none; }
+
+.new {
+  display: block;
+  width: 260px;
+  height: 48px;
+  margin-top: 10px;
+  padding: 0 16px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: var(--cyan);
+  background: var(--ink);
+  border: 4px solid var(--cyan);
+  border-radius: 0;
+  outline: none;
+}
+
+.new::placeholder { color: rgba(5, 217, 232, 0.5); }
+
+.btns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 8px 0 6px;
+}
+
+.btn-save,
+.btn-clear {
+  width: auto;
+  height: auto;
+  padding: 14px 20px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.btn-save {
+  color: var(--ink);
+  background: var(--yellow);
+  border: 4px solid var(--ink);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.6);
+}
+
+.btn-clear {
+  color: #fff;
+  background: var(--magenta);
+  border: 4px solid #fff;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.6);
+}
+
+.btn-save:hover { background: #ffe56b; }
+.btn-clear:hover { background: #ff5c93; }
+
+.btn-save:active,
+.btn-clear:active {
+  transform: translate(5px, 5px);
+  box-shadow: none;
+}
+
+/* ============ ХОЛСТ ============ */
+/* Главное: сам редактор теперь выглядит как экран Game Boy */
+.field {
+  display: grid;
+  grid-template-columns: repeat(30, 40px);
+  grid-template-rows: repeat(15, 40px);
+  margin: 40px auto 0;
+  width: fit-content;
+  padding: 16px;
+  background: var(--paper);
+  border: 6px solid var(--ink);
+  box-shadow:
+    0 0 0 4px var(--leaf),
+    16px 16px 0 rgba(0, 0, 0, 0.6);
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: 1px solid rgba(15, 56, 15, 0.35);
+  box-sizing: border-box; /* обязательно: border не увеличит размер */
+  transition: none;
+  cursor: crosshair;
+}
+
+.cell:hover {
+  border: 2px solid var(--ink);
+}
+
+.new-div.show { display: block; }
